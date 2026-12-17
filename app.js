@@ -1,0 +1,228 @@
+// Harf Bahçesi — çekirdek: yönlendirme, ses, ilerleme, ana ekran, ses ekranı, oyun çerçevesi
+{
+const V = window.VERI;
+const sahne = document.getElementById('sahne');
+const B = s => s.toLocaleUpperCase('tr-TR');
+const karistir = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sec = a => a[Math.floor(Math.random() * a.length)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ---------- İçerik havuzları ----------
+const tumHarfler = V.gruplar.flatMap(g => g.harfler);
+const acikHarfler = V.gruplar.filter(g => !g.kilitli).flatMap(g => g.harfler);
+const ogrenilen = h => tumHarfler.slice(0, tumHarfler.indexOf(h) + 1);
+const sesli = h => V.sesliler.includes(h);
+
+function heceler(h) {
+  const ogr = ogrenilen(h), V_ = ogr.filter(sesli), C = ogr.filter(x => !sesli(x));
+  const hepsi = [];
+  for (const c of C) for (const v of V_) hepsi.push(c + v, v + c);
+  return { hepsi, yeni: hepsi.filter(s => s.includes(h)) };
+}
+function kelimeler(h) {
+  const ogr = ogrenilen(h);
+  const hepsi = ogr.flatMap(x => V.kelimeler[x] || []);
+  const cumle = ogr.flatMap(x => V.cumleler[x] || []);
+  return { hepsi, yeni: V.kelimeler[h] || [], cumle, yeniCumle: V.cumleler[h] || [] };
+}
+// Yeni içerikten ağırlıklı, gerekirse tekrardan tamamlanan liste
+function havuzdan(yeni, hepsi, n) {
+  const y = karistir(yeni), eski = karistir(hepsi.filter(x => !yeni.includes(x)));
+  const out = [...y.slice(0, Math.ceil(n * 0.7)), ...eski].slice(0, n);
+  while (out.length < n && hepsi.length) out.push(sec(hepsi));
+  return karistir(out);
+}
+function oyunAcikMi(h, o) {
+  if (o.gerek === 'hece') return heceler(h).hepsi.length > 0;
+  if (o.gerek === 'kelime') return kelimeler(h).hepsi.length > 0;
+  return true;
+}
+
+// ---------- Ses ----------
+let sesler = [];
+const sesleriYukle = () => { try { sesler = speechSynthesis.getVoices(); } catch (e) {} };
+if ('speechSynthesis' in window) { sesleriYukle(); speechSynthesis.onvoiceschanged = sesleriYukle; }
+function oku(metin, hiz) {
+  const temiz = String(metin).replace(/-/g, '');
+  const dosya = V.sesDosyalari[temiz.toLocaleLowerCase('tr-TR')];
+  if (dosya) { new Audio(dosya).play().catch(() => tts(temiz, hiz)); return; }
+  tts(temiz, hiz);
+}
+function tts(metin, hiz = 0.8) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(metin);
+    u.lang = 'tr-TR'; u.rate = hiz;
+    const v = sesler.find(v => /^tr/i.test(v.lang));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+let actx;
+function bip(dogru) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime;
+    const notalar = dogru ? [660, 880] : [220, 180];
+    notalar.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = dogru ? 'sine' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + i * 0.11);
+      g.gain.exponentialRampToValueAtTime(0.25, t + i * 0.11 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.11 + 0.18);
+      o.connect(g).connect(actx.destination); o.start(t + i * 0.11); o.stop(t + i * 0.11 + 0.2);
+    });
+  } catch (e) {}
+}
+
+// ---------- İlerleme ----------
+const ANAHTAR = 'harfBahcesi.v1';
+let ilerleme = {};
+try { ilerleme = JSON.parse(localStorage.getItem(ANAHTAR)) || {}; } catch (e) {}
+const yildiz = (h, o) => (ilerleme[h] && ilerleme[h][o]) || 0;
+function yildizKaydet(h, o, n) {
+  ilerleme[h] = ilerleme[h] || {};
+  ilerleme[h][o] = Math.max(n, yildiz(h, o));
+  try { localStorage.setItem(ANAHTAR, JSON.stringify(ilerleme)); } catch (e) {}
+}
+const harfYildiz = h => V.oyunlar.filter(o => oyunAcikMi(h, o)).reduce((t, o) => t + yildiz(h, o.id), 0);
+const harfMaks = h => V.oyunlar.filter(o => oyunAcikMi(h, o)).length * 3;
+
+// ---------- Simgeler ----------
+const S = {
+  hoparlor: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  geri: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  yildiz: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg>',
+  kilit: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
+  tamam: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+const yildizlar = (n, maks = 3) => `<span class="yildizlar" aria-label="${n} yıldız">${Array.from({ length: maks }, (_, i) => `<i class="${i < n ? 'dolu' : ''}">${S.yildiz}</i>`).join('')}</span>`;
+
+// ---------- Ana ekran ----------
+function anaEkran() {
+  sahne.className = 'ana';
+  sahne.innerHTML = `
+    <section class="karsilama">
+      <h1>Hangi sesi çalışalım?</h1>
+      <p>Bir harfe dokun. Her seste altı etkinlik var.</p>
+    </section>
+    <section class="gruplar">
+      ${V.gruplar.map(g => `
+        <div class="grup ${g.kilitli ? 'kilitli' : ''}">
+          <h2>${g.ad} Sesler ${g.kilitli ? `<span class="yakinda">${S.kilit} yakında</span>` : ''}</h2>
+          <div class="harf-sira">
+            ${g.harfler.map((h, i) => g.kilitli
+              ? `<span class="harf-kart" aria-disabled="true"><b>${B(h)}</b><b>${h}</b></span>`
+              : `<a class="harf-kart r${i % 6}" href="#ses-${h}"><b>${B(h)}</b><b>${h}</b>
+                   <small>${harfYildiz(h)}/${harfMaks(h)} ${S.yildiz}</small></a>`).join('')}
+          </div>
+        </div>`).join('')}
+    </section>`;
+}
+
+// ---------- Ses ekranı (Ses Yolu) ----------
+function sesEkrani(h) {
+  sahne.className = 'ses';
+  const oyunlar = V.oyunlar.filter(o => oyunAcikMi(h, o));
+  const kapali = V.oyunlar.filter(o => !oyunAcikMi(h, o));
+  const siradaki = oyunlar.find(o => !yildiz(h, o.id));
+  sahne.innerHTML = `
+    <a class="geri-btn" href="#">${S.geri}<span>Sesler</span></a>
+    <div class="ses-duzen">
+      <section class="buyuk-harf">
+        <div class="harf-blok"><b>${B(h)}</b><b>${h}</b></div>
+        <button class="dinle-btn" id="harfDinle">${S.hoparlor}<span>${B(h)} sesini dinle</span></button>
+        <p class="ozet">${harfYildiz(h)} / ${harfMaks(h)} yıldız</p>
+      </section>
+      <section class="ses-yolu">
+        <h1>${B(h)} sesi · Ses Yolu</h1>
+        <ol>
+          ${oyunlar.map((o, i) => `
+            <li><a class="yol-adim ${o === siradaki ? 'siradaki' : ''} ${yildiz(h, o.id) ? 'bitti' : ''}" href="#ses-${h}-${o.id}" style="--r:${o.renk}">
+              <span class="no">${yildiz(h, o.id) ? S.tamam : i + 1}</span>
+              <span class="yazi"><b>${o.ad}</b><small>${o.acik}</small></span>
+              ${yildizlar(yildiz(h, o.id))}
+            </a></li>`).join('')}
+        </ol>
+        ${kapali.length ? `<p class="not">${kapali.map(o => o.ad).join(', ')}: ilk ünsüzle (N) açılır.</p>` : ''}
+      </section>
+    </div>`;
+  document.getElementById('harfDinle').onclick = () => oku(h);
+}
+
+// ---------- Oyun çerçevesi ----------
+// Her oyun: OYUN[id](alan, api) — api.tur(n), api.hata(), api.bitir()
+window.OYUN = window.OYUN || {};
+let aktifTemizle = null;
+
+function oyunEkrani(h, id) {
+  const o = V.oyunlar.find(x => x.id === id);
+  if (!o || !oyunAcikMi(h, o) || !window.OYUN[id]) return sesEkrani(h);
+  sahne.className = 'oyun';
+  sahne.style.setProperty('--r', o.renk);
+  sahne.innerHTML = `
+    <div class="oyun-ust">
+      <a class="geri-btn" href="#ses-${h}">${S.geri}<span>${B(h)} sesi</span></a>
+      <h1>${o.ad}</h1>
+      <div class="turlar" id="turlar"></div>
+    </div>
+    <div class="oyun-alan" id="oyunAlan"></div>`;
+  const alan = document.getElementById('oyunAlan');
+  const turlarEl = document.getElementById('turlar');
+  let hata = 0, toplam = 0;
+  const api = {
+    h, B, oku, bip, karistir, sec, esc, S, ogrenilen, heceler, kelimeler, havuzdan, acikHarfler, tumHarfler, sesli,
+    turlar(n) { toplam = n; turlarEl.innerHTML = Array.from({ length: n }, () => '<i></i>').join(''); },
+    tur(i) { [...turlarEl.children].forEach((el, k) => el.className = k < i ? 'gecti' : k === i ? 'simdi' : ''); },
+    hata() { hata++; },
+    bitir(ozel) {
+      const n = ozel && ozel.yildiz != null ? ozel.yildiz : hata <= 1 ? 3 : hata <= 3 ? 2 : 1;
+      yildizKaydet(h, id, n);
+      const liste = V.oyunlar.filter(x => oyunAcikMi(h, x));
+      const sonraki = liste[liste.indexOf(o) + 1];
+      [...turlarEl.children].forEach(el => el.className = 'gecti');
+      alan.innerHTML = `
+        <div class="bitis">
+          <h2>${esc(ozel && ozel.baslik || 'Harika!')}</h2>
+          ${yildizlar(n)}
+          <p>${esc(ozel && ozel.yazi || (hata ? `${hata} kez yeniden denedin.` : 'Hiç yanlış yapmadın.'))}</p>
+          <div class="bitis-btn">
+            <button class="btn ikincil" id="tekrar">Tekrar oyna</button>
+            ${sonraki ? `<a class="btn" href="#ses-${h}-${sonraki.id}">Sıradaki: ${sonraki.ad}</a>` : `<a class="btn" href="#ses-${h}">Ses Yolu</a>`}
+          </div>
+        </div>`;
+      bip(true);
+      document.getElementById('tekrar').onclick = () => oyunEkrani(h, id);
+    },
+  };
+  aktifTemizle = window.OYUN[id](alan, api) || null;
+}
+
+// ---------- Yönlendirme ----------
+function yonlendir() {
+  if (typeof aktifTemizle === 'function') { try { aktifTemizle(); } catch (e) {} }
+  aktifTemizle = null;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  sahne.removeAttribute('style');
+  const m = /^#ses-([a-zçğıöşü])(?:-([a-z]+))?$/.exec(decodeURIComponent(location.hash));
+  if (m && acikHarfler.includes(m[1])) { m[2] ? oyunEkrani(m[1], m[2]) : sesEkrani(m[1]); }
+  else anaEkran();
+  sahne.scrollTop = 0; window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', yonlendir);
+
+// Tam ekran (akıllı tahta için)
+document.getElementById('tamEkran').onclick = () => {
+  const el = document.documentElement;
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else (el.requestFullscreen || el.webkitRequestFullscreen).call(el).catch?.(() => {});
+  } catch (e) {}
+};
+
+window.claude?.hot?.snapshot?.(() => ({ h: location.hash }));
+const basla = () => { if (document.fonts && document.fonts.load) document.fonts.load('700 40px Andika').finally(yonlendir); else yonlendir(); };
+// oyunlar.js bu dosyadan sonra yüklenir; başlatmayı bir tık geciktir
+window.addEventListener('DOMContentLoaded', () => window.claude?.hot?.ready ? window.claude.hot.ready(basla) : basla());
+}

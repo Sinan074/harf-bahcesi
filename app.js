@@ -105,7 +105,7 @@ function anaEkran() {
   sahne.innerHTML = `
     <section class="karsilama">
       <h1>Hangi sesi çalışalım?</h1>
-      <p>Bir harfe dokun. Her seste altı etkinlik var.</p>
+      <p>Bir harfe dokun. 29 seste altışar etkinlik var.</p>
     </section>
     <section class="gruplar">
       ${V.gruplar.map(g => `

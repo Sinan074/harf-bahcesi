@@ -153,36 +153,33 @@ function sesEkrani(h) {
   document.getElementById('harfDinle').onclick = () => oku(h);
 }
 
-// ---------- Oyun çerçevesi ----------
-// Her oyun: OYUN[id](alan, api) — api.tur(n), api.hata(), api.bitir()
+// ---------- Oyun çerçevesi (bütün bölümler kullanır) ----------
 window.OYUN = window.OYUN || {};
 let aktifTemizle = null;
+const ortak = { B, oku, bip, karistir, sec, esc, S };
 
-function oyunEkrani(h, id) {
-  const o = V.oyunlar.find(x => x.id === id);
-  if (!o || !oyunAcikMi(h, o) || !window.OYUN[id]) return sesEkrani(h);
+// o: { ad, renk, geri:[href, yazı], sonraki:{href, ad, son}, kaydet(n), tekrar(), calistir(alan, api) }
+function oyunCerceve(o) {
   sahne.className = 'oyun';
   sahne.style.setProperty('--r', o.renk);
   sahne.innerHTML = `
     <div class="oyun-ust">
-      <a class="geri-btn" href="#ses-${h}">${S.geri}<span>${B(h)} sesi</span></a>
-      <h1>${o.ad}</h1>
+      <a class="geri-btn" href="${o.geri[0]}">${S.geri}<span>${esc(o.geri[1])}</span></a>
+      <h1>${esc(o.ad)}</h1>
       <div class="turlar" id="turlar"></div>
     </div>
     <div class="oyun-alan" id="oyunAlan"></div>`;
   const alan = document.getElementById('oyunAlan');
   const turlarEl = document.getElementById('turlar');
-  let hata = 0, toplam = 0;
-  const api = {
-    h, B, oku, bip, karistir, sec, esc, S, ogrenilen, heceler, kelimeler, havuzdan, acikHarfler, tumHarfler, sesli,
-    turlar(n) { toplam = n; turlarEl.innerHTML = Array.from({ length: n }, () => '<i></i>').join(''); },
+  let hata = 0;
+  const api = Object.assign({}, ortak, {
+    turlar(n) { turlarEl.innerHTML = Array.from({ length: n }, () => '<i></i>').join(''); },
     tur(i) { [...turlarEl.children].forEach((el, k) => el.className = k < i ? 'gecti' : k === i ? 'simdi' : ''); },
     hata() { hata++; },
     bitir(ozel) {
       const n = ozel && ozel.yildiz != null ? ozel.yildiz : hata <= 1 ? 3 : hata <= 3 ? 2 : 1;
-      yildizKaydet(h, id, n);
-      const liste = V.oyunlar.filter(x => oyunAcikMi(h, x));
-      const sonraki = liste[liste.indexOf(o) + 1];
+      o.kaydet(n);
+      const s = o.sonraki;
       [...turlarEl.children].forEach(el => el.className = 'gecti');
       alan.innerHTML = `
         <div class="bitis">
@@ -191,15 +188,33 @@ function oyunEkrani(h, id) {
           <p>${esc(ozel && ozel.yazi || (hata ? `${hata} kez yeniden denedin.` : 'Hiç yanlış yapmadın.'))}</p>
           <div class="bitis-btn">
             <button class="btn ikincil" id="tekrar">Tekrar oyna</button>
-            ${sonraki ? `<a class="btn" href="#ses-${h}-${sonraki.id}">Sıradaki: ${sonraki.ad}</a>` : `<a class="btn" href="#ses-${h}">Ses Yolu</a>`}
+            <a class="btn" href="${s.href}">${s.son ? esc(s.ad) : 'Sıradaki: ' + esc(s.ad)}</a>
           </div>
         </div>`;
       bip(true);
-      document.getElementById('tekrar').onclick = () => oyunEkrani(h, id);
+      document.getElementById('tekrar').onclick = o.tekrar;
     },
-  };
-  aktifTemizle = window.OYUN[id](alan, api) || null;
+  });
+  aktifTemizle = o.calistir(alan, api) || null;
 }
+
+function oyunEkrani(h, id) {
+  const o = V.oyunlar.find(x => x.id === id);
+  if (!o || !oyunAcikMi(h, o) || !window.OYUN[id]) return sesEkrani(h);
+  const liste = V.oyunlar.filter(x => oyunAcikMi(h, x));
+  const s = liste[liste.indexOf(o) + 1];
+  oyunCerceve({
+    ad: o.ad, renk: o.renk,
+    geri: [`#ses-${h}`, `${B(h)} sesi`],
+    sonraki: s ? { href: `#ses-${h}-${s.id}`, ad: s.ad } : { href: `#ses-${h}`, ad: 'Ses Yolu', son: true },
+    kaydet: n => yildizKaydet(h, id, n),
+    tekrar: () => oyunEkrani(h, id),
+    calistir: (alan, api) => window.OYUN[id](alan, Object.assign(api, { h, ogrenilen, heceler, kelimeler, havuzdan, acikHarfler, tumHarfler, sesli })),
+  });
+}
+
+// Diğer bölümler buraya yol ekler: { eslesir(hash) -> bool, goster(hash) }
+window.HB = { oyunCerceve, ortak, yildiz, yildizKaydet, yildizlar, sahne, yollar: [] };
 
 // ---------- Yönlendirme ----------
 function yonlendir() {
@@ -207,8 +222,13 @@ function yonlendir() {
   aktifTemizle = null;
   try { speechSynthesis.cancel(); } catch (e) {}
   sahne.removeAttribute('style');
-  const m = /^#ses-([a-zçğıöşü])(?:-([a-z]+))?$/.exec(decodeURIComponent(location.hash));
-  if (m && acikHarfler.includes(m[1])) { m[2] ? oyunEkrani(m[1], m[2]) : sesEkrani(m[1]); }
+  const hash = decodeURIComponent(location.hash);
+  const bolum = hash.startsWith('#mat') ? 'mat' : 'okuma';
+  document.querySelectorAll('#sekmeler a').forEach(a => a.classList.toggle('aktif', a.dataset.b === bolum));
+  const yol = window.HB.yollar.find(y => y.eslesir(hash));
+  const m = /^#ses-([a-zçğıöşü])(?:-([a-z]+))?$/.exec(hash);
+  if (yol) yol.goster(hash);
+  else if (m && acikHarfler.includes(m[1])) { m[2] ? oyunEkrani(m[1], m[2]) : sesEkrani(m[1]); }
   else anaEkran();
   sahne.scrollTop = 0; window.scrollTo(0, 0);
 }

@@ -19,5 +19,5 @@ function giris(n, dersler) {
     </section>`;
 }
 
-HB.yollar.push({ eslesir: h => h === '#s2', goster: () => giris(2, window.SINIF2 || []) });
+for (const n of [2, 3, 4, 5]) HB.yollar.push({ eslesir: h => h === '#s' + n, goster: () => giris(n, window['SINIF' + n] || []) });
 }

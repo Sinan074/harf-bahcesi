@@ -227,6 +227,7 @@ window.HB = { oyunCerceve, ortak, yildiz, yildizKaydet, yildizlar, sahne, yollar
 const SINIFLAR = {
   1: [['#', 'okuma', 'Okuma Yazma'], ['#tr', 'tr', 'Türkçe'], ['#mat', 'mat', 'Matematik'], ['#kitap', 'kitap', 'Kitaplar']],
   2: [['#s2-tr', 's2-tr', 'Türkçe'], ['#s2-mat', 's2-mat', 'Matematik'], ['#s2-hb', 's2-hb', 'Hayat Bilgisi'], ['#s2-en', 's2-en', 'İngilizce']],
+  3: [['#s3-tr', 's3-tr', 'Türkçe'], ['#s3-mat', 's3-mat', 'Matematik'], ['#s3-hb', 's3-hb', 'Hayat Bilgisi'], ['#s3-fen', 's3-fen', 'Fen'], ['#s3-en', 's3-en', 'İngilizce']],
 };
 function ustCiz(sinif, bolum) {
   const sec = document.getElementById('sinifSec');

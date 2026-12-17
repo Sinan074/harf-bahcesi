@@ -27,6 +27,20 @@
 
 Toplam 100 oyun. İçerik (sorular, metinler, kelimeler) her dosyanın başındaki listelerde.
 
+## 3. sınıf
+
+Sınıf seçiciden “3. Sınıf” (`#s3`). Toplam 131 oyun.
+
+| Ders | Konular |
+|---|---|
+| Matematik (`s3-mat.js`) | 1000’e kadar sayılar, basamak değeri, yuvarlama, Romen rakamları, üç basamaklı toplama/çıkarma, çarpım tablosu, iki basamaklı çarpma, kalanlı bölme, birim kesirler, saat ve zaman dönüşümleri, uzunluk/kütle/sıvı dönüşümleri, çevre, alan, grafik |
+| Türkçe (`s3-tr.js`) | Eş/zıt anlam, kök ve ek, çoğul eki, olumlu/olumsuz, neden-sonuç, gerçek-hayal, cümle kurma, yazım, noktalama, 5 okuma metni ve ana fikir |
+| Hayat Bilgisi (`s3-hb.js`) | Seçim ve okul kuralları, akrabalık, ihtiyaç/istek, besin grupları, trafik işaretleri, yönler (pusula), doğal/yapay unsurlar |
+| Fen Bilimleri (`s3-fen.js`) | Dünya, beş duyu, kuvvet (itme/çekme), madde halleri, ışık ve ses, canlılar, elektrik |
+| İngilizce (`s3-en.js`) | Aile, duygular, oyuncaklar, ev, şehir, ulaşım, hava durumu; kelimeler ve kısa cümleler |
+
+`banka.js`: soru bankası dersleri ve İngilizce kelime dersleri için ortak kurucular. Yeni sınıflar bu yapıyla yalnızca içerik yazılarak eklenir.
+
 ## Türkçe bölümü
 
 Üstteki **Türkçe** sekmesinden açılır. 6 konuda 19 oyun var; kelime, cümle ve hikâyeler `turkce.js` başındaki listelerde durur.

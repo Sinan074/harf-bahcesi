@@ -198,6 +198,7 @@ const KONULAR = [
   ] },
 ];
 
+window.MOTOR.cizim = { saat, kesir, cetvel, grafik, bloklar, saatYazi, CISIM };
 bolum({ on: 's2-mat', baslik: '2. Sınıf Matematik', yazi: '100’e kadar sayılar, dört işlem, kesirler, zaman, paralar, ölçme ve grafik.', konular: KONULAR });
 (window.SINIF2 = window.SINIF2 || []).push({ on: 's2-mat', ad: 'Matematik', renk: '#ff5d5d', simge: '7 × 8', konular: KONULAR, acik: 'Dört işlem, kesirler, zaman, paralar' });
 }

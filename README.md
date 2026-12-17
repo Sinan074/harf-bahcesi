@@ -14,6 +14,19 @@
   6. Halat Çekme: akıllı tahta için iki takımlı yarış
 - Yıldız ilerlemesi tarayıcıda (localStorage) saklanır.
 
+## 2. sınıf
+
+Üstteki **sınıf seçiciden** “2. Sınıf” seçilince açılır (`#s2`). Seçilen sınıf hatırlanır.
+
+| Ders | Konular |
+|---|---|
+| Matematik (`s2-mat.js`) | 100’e kadar sayılar, toplama, çıkarma, çarpma, bölme, kesirler, zaman (saat, takvim), paralar, uzunluk ölçme, geometrik cisimler, grafik |
+| Türkçe (`s2-tr.js`) | Alfabetik sıralama, sözlük sırası, heceleme, eş/zıt/eş sesli kelimeler, yazım kuralları, noktalama, cümle kurma, olay sıralama, okuduğunu anlama, başlık bulma |
+| Hayat Bilgisi (`s2-hb.js`) | Okulumuzda, Evimizde, Sağlıklı, Güvenli, Ülkemizde ve Doğada Hayat; sorular, doğru/yanlış, trafik ışıkları, sağlıklı besinler, geri dönüşüm, bilgi yarışması |
+| İngilizce (`s2-en.js`) | Selamlaşma, sayılar, renkler, sınıf eşyaları, vücudumuz, hayvanlar, meyveler; kelimeler İngilizce sesle okunur |
+
+Toplam 100 oyun. İçerik (sorular, metinler, kelimeler) her dosyanın başındaki listelerde.
+
 ## Türkçe bölümü
 
 Üstteki **Türkçe** sekmesinden açılır. 6 konuda 19 oyun var; kelime, cümle ve hikâyeler `turkce.js` başındaki listelerde durur.
@@ -71,6 +84,7 @@ Ana sayfanın altındaki **Ses Stüdyosu'nu aç** düğmesiyle ya da `#studyo` a
 | `app.js` | Yönlendirme, ses çalma, ilerleme, ana ekran, Ses Yolu, oyun çerçevesi |
 | `oyunlar.js` | İlk altı oyun |
 | `ses.js` | Ses Stüdyosu: mikrofonla kayıt, kayıtları çalma, zip indirme/yükleme |
+| `s2-*.js` | 2. sınıf dersleri; `s2-giris.js` ders seçme sayfası |
 | `kitaplar.js` | Kitaplar: karakter ve sahne çizimleri, masal metinleri, okuyucu |
 | `turkce.js` | Türkçe bölümü: içerik listeleri ve oyunlar |
 | `mat.js` | Matematik bölümü: konular, soru üreticileri, ekranlar |

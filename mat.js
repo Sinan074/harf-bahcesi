@@ -83,7 +83,7 @@ function coktan(alan, a, N, uret) {
       </div>
       ${q.gorsel ? `<div class="mat-gorsel">${q.gorsel}</div>` : ''}
       <div class="secenekler${q.boyut === 'uzun' ? ' dikey' : ''}">${ops.map(s => `<button class="kart harf${q.genis ? ' genis' : ''}${q.boyut ? ' ' + q.boyut : ''}" data-s="${esc(s)}">${q.etiket ? q.etiket(s) : esc(s)}</button>`).join('')}</div>`;
-    if (q.oku) { const d = () => oku(q.oku); alan.querySelector('#dinle').onclick = d; setTimeout(d, 250); }
+    if (q.oku) { const d = () => oku(q.oku, q.hiz, q.dil); alan.querySelector('#dinle').onclick = d; setTimeout(d, 250); }
     let kilit = false;
     alan.querySelectorAll('.secenekler .kart').forEach(b => b.onclick = async () => {
       if (kilit) return;
@@ -169,9 +169,9 @@ function yaris(alan, a, uret) {
       kutu.querySelectorAll('.kart').forEach(k => k.onclick = () => cevap(t, k));
     }
     alan.querySelector('#ydinle').hidden = !q.oku;
-    if (q.oku) oku(q.oku);
+    if (q.oku) oku(q.oku, q.hiz, q.dil);
   }
-  alan.querySelector('#ydinle').onclick = () => q && q.oku && oku(q.oku);
+  alan.querySelector('#ydinle').onclick = () => q && q.oku && oku(q.oku, q.hiz, q.dil);
   async function cevap(t, k) {
     if (bitti || kilitli[t] || !q) return;
     if (k.dataset.s === String(q.dogru)) {
@@ -371,5 +371,5 @@ function bolum(B) {
 
 bolum({ on: 'mat', baslik: 'Matematik', yazi: 'Bir konu seç. Her konuda oyunlar ve iki takımlı yarışlar var.', konular: KONULAR });
 window.MAT = { KONULAR };
-window.MOTOR = { coktan, yaris, bolum, salla, bekle, rnd, NESNE };
+window.MOTOR = { coktan, yaris, bolum, salla, bekle, rnd, NESNE, secenek, SEKIL, sekil, RENK, grup };
 }

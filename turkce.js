@@ -262,6 +262,7 @@ const KONULAR = [
   ] },
 ];
 
+window.MOTOR.diz = diz;
 bolum({ on: 'tr', baslik: 'Türkçe', yazi: 'Okuma yazmayı öğrendikten sonra: hece, kelime, cümle, noktalama ve okuduğunu anlama.', konular: KONULAR });
 window.TR = { KONULAR };
 }

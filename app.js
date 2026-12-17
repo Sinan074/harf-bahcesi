@@ -45,20 +45,21 @@ let sesler = [];
 const sesleriYukle = () => { try { sesler = speechSynthesis.getVoices(); } catch (e) {} };
 if ('speechSynthesis' in window) { sesleriYukle(); speechSynthesis.onvoiceschanged = sesleriYukle; }
 let calan = null;
-function oku(metin, hiz) {
+function oku(metin, hiz, dil) {
   const temiz = String(metin).replace(/-/g, '');
-  const url = window.SES_BUL && window.SES_BUL(temiz);
+  const url = !dil && window.SES_BUL && window.SES_BUL(temiz);
   try { if (calan) calan.pause(); speechSynthesis.cancel(); } catch (e) {}
   if (url) { calan = new Audio(url); calan.play().catch(() => tts(temiz, hiz)); return; }
-  tts(temiz, hiz);
+  tts(temiz, hiz, dil);
 }
-function tts(metin, hiz = 0.8) {
+function tts(metin, hiz = 0.8, dil = 'tr-TR') {
   if (!('speechSynthesis' in window)) return;
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(metin);
-    u.lang = 'tr-TR'; u.rate = hiz;
-    const v = sesler.find(v => /^tr/i.test(v.lang));
+    u.lang = dil; u.rate = hiz;
+    const on = dil.slice(0, 2);
+    const v = sesler.find(v => v.lang.toLowerCase().startsWith(on) && /google|natural|enhanced/i.test(v.name)) || sesler.find(v => v.lang.toLowerCase().startsWith(on));
     if (v) u.voice = v;
     speechSynthesis.speak(u);
   } catch (e) {}
@@ -222,6 +223,24 @@ function oyunEkrani(h, id) {
 // Diğer bölümler buraya yol ekler: { eslesir(hash) -> bool, goster(hash) }
 window.HB = { oyunCerceve, ortak, yildiz, yildizKaydet, yildizlar, sahne, yollar: [] };
 
+// ---------- Sınıflar ve sekmeler ----------
+const SINIFLAR = {
+  1: [['#', 'okuma', 'Okuma Yazma'], ['#tr', 'tr', 'Türkçe'], ['#mat', 'mat', 'Matematik'], ['#kitap', 'kitap', 'Kitaplar']],
+  2: [['#s2-tr', 's2-tr', 'Türkçe'], ['#s2-mat', 's2-mat', 'Matematik'], ['#s2-hb', 's2-hb', 'Hayat Bilgisi'], ['#s2-en', 's2-en', 'İngilizce']],
+};
+function ustCiz(sinif, bolum) {
+  const sec = document.getElementById('sinifSec');
+  sec.value = String(sinif);
+  document.getElementById('logo').href = sinif === 1 ? '#' : '#s' + sinif;
+  document.getElementById('sekmeler').innerHTML = SINIFLAR[sinif].map(([h, b, ad]) => `<a href="${h}" data-b="${b}" class="${b === bolum ? 'aktif' : ''}">${ad}</a>`).join('');
+}
+document.getElementById('sinifSec').onchange = e => {
+  const n = +e.target.value;
+  try { localStorage.setItem('harfBahcesi.sinif', String(n)); } catch (er) {}
+  location.hash = n === 1 ? '#' : '#s' + n;
+  if (n === 1 && !location.hash) yonlendir();
+};
+
 // ---------- Yönlendirme ----------
 function yonlendir() {
   if (window.HB.ayril) { try { window.HB.ayril(); } catch (e) {} window.HB.ayril = null; }
@@ -230,8 +249,11 @@ function yonlendir() {
   try { speechSynthesis.cancel(); } catch (e) {}
   sahne.removeAttribute('style');
   const hash = decodeURIComponent(location.hash);
-  const bolum = (/^#(mat|tr|kitap)(-|$)/.exec(hash) || [])[1] || 'okuma';
-  document.querySelectorAll('#sekmeler a').forEach(a => a.classList.toggle('aktif', a.dataset.b === bolum));
+  const sm = /^#s(\d)(-|$)/.exec(hash), sinif = sm && SINIFLAR[+sm[1]] ? +sm[1] : 1;
+  const bolum = sinif === 1 ? (/^#(mat|tr|kitap)(-|$)/.exec(hash) || [])[1] || (/^#studyo/.test(hash) ? '' : 'okuma')
+                            : (/^#(s\d-[a-z]+)(-|$)/.exec(hash) || [])[1] || '';
+  ustCiz(sinif, bolum);
+  try { localStorage.setItem('harfBahcesi.sinif', String(sinif)); } catch (e) {}
   const yol = window.HB.yollar.find(y => y.eslesir(hash));
   const m = /^#ses-([a-zçğıöşü])(?:-([a-z]+))?$/.exec(hash);
   if (yol) yol.goster(hash);
@@ -251,7 +273,12 @@ document.getElementById('tamEkran').onclick = () => {
 };
 
 window.claude?.hot?.snapshot?.(() => ({ h: location.hash }));
-const basla = () => { if (document.fonts && document.fonts.load) document.fonts.load('700 40px Andika').finally(yonlendir); else yonlendir(); };
+const basla0 = () => { if (document.fonts && document.fonts.load) document.fonts.load('700 40px Andika').finally(yonlendir); else yonlendir(); };
 // oyunlar.js bu dosyadan sonra yüklenir; başlatmayı bir tık geciktir
+const basla = () => {
+  let son = '1'; try { son = localStorage.getItem('harfBahcesi.sinif') || '1'; } catch (e) {}
+  if (!location.hash && son !== '1' && SINIFLAR[+son]) { location.replace('#s' + son); }
+  basla0();
+};
 window.addEventListener('DOMContentLoaded', () => window.claude?.hot?.ready ? window.claude.hot.ready(basla) : basla());
 }

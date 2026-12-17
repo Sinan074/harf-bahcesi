@@ -343,3 +343,35 @@ kbd{font:700 13px/1 system-ui,sans-serif;padding:3px 6px;border-radius:6px;backg
 .studyo-yardim h2{font-size:22px;margin-bottom:6px}.studyo-yardim p{margin:0}
 @media(max-width:640px){.kayit-satir{grid-template-columns:minmax(0,1fr) 44px 44px 44px;row-gap:2px}.kayit-satir .tur{grid-column:1/-1}.kayit-satir .durum{grid-column:1/-1;justify-self:start;order:9}}
 .studyo-yardim .lisans{margin-top:10px;font-size:14px;color:var(--ink2)}
+
+/* ---------- Sınıf seçici ---------- */
+.sinif-kutu{flex:none}
+.gizli-yazi{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#sinifSec{appearance:none;-webkit-appearance:none;min-height:44px;padding:8px 34px 8px 14px;border-radius:14px;border:0;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23ffcf3f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center/16px;color:var(--bg);font:800 16px/1.2 "Baloo 2",Andika,sans-serif;cursor:pointer;box-shadow:var(--golge)}
+#sinifSec:focus-visible{outline:4px solid var(--mor);outline-offset:3px}
+@media(max-width:700px){#ust{flex-wrap:wrap}#sekmeler{order:3;width:100%}}
+@media(max-width:560px){#sinifSec{font-size:14px;padding:6px 28px 6px 10px;background-position:right 6px center}}
+
+/* ---------- 2. sınıf çizimleri ---------- */
+.bloklar{display:block;max-width:100%;height:auto}
+.saat{width:min(240px,60vw);height:auto}
+.saat-sayi{font:700 20px Andika,sans-serif;fill:#1d2b4f}
+.kesir{width:min(200px,50vw);height:auto}
+.paralar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;max-width:640px}
+.banknot{width:clamp(110px,16vw,150px);height:auto}
+.madeni{width:clamp(56px,8vw,72px);height:auto}
+.para-yazi{font:800 20px "Baloo 2",Andika,sans-serif;fill:#1d2b4f}.para-yazi.kucuk{font-size:15px}
+.cetvel{display:block;width:100%;min-width:420px;height:auto}
+.cetvel-sayi{font:700 14px Andika,sans-serif;fill:#1d2b4f}
+.cisim{width:clamp(120px,18vw,180px);height:auto}
+.carp-grup{padding:8px;border:3px dashed var(--cizgi);border-radius:16px}
+.carp-grup .nesneler{max-width:150px}
+.grafik{display:grid;gap:8px;width:min(560px,100%)}
+.g-satir{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:10px;font-weight:700;font-size:18px}
+.g-cubuk{display:flex;gap:3px;flex-wrap:wrap}
+.g-cubuk i{width:24px;height:24px;border-radius:5px;background:var(--r)}
+.g-not{margin:4px 0 0;font-size:14px;color:var(--ink2)}
+.trafik{width:90px;height:auto}
+.renk-kutu{display:block;width:clamp(64px,10vw,100px);height:clamp(64px,10vw,100px);border-radius:16px;border:3px solid var(--cizgi)}
+.takim .kart.uzun{font-size:clamp(16px,2vw,22px);min-height:52px;padding:10px 14px}
+.takim .secenekler.dikey,.takim .secenekler:has(.uzun){flex-direction:column;align-items:stretch}

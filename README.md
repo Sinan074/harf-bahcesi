@@ -14,6 +14,19 @@
   6. Halat Çekme: akıllı tahta için iki takımlı yarış
 - Yıldız ilerlemesi tarayıcıda (localStorage) saklanır.
 
+## Türkçe bölümü
+
+Üstteki **Türkçe** sekmesinden açılır. 6 konuda 19 oyun var; kelime, cümle ve hikâyeler `turkce.js` başındaki listelerde durur.
+
+| Konu | Oyunlar |
+|---|---|
+| Harf ve Hece | Alfabe Sırası, Sesli mi Sessiz mi?, Kaç Heceli?, Kaç Harf? |
+| Kelime Dünyası | Resim ve Kelime, Zıt Anlam, Eş Anlam, Hangisi Farklı? |
+| Cümle Atölyesi | Cümle Kur, Cümle Tamamla, Saçma Cümle Avı |
+| Yazım ve Noktalama | Noktayı Koy, Büyük Harf, Boşluk Koy |
+| Okuduğunu Anlama | Kısa Hikâyeler, Doğru mu Yanlış mı? |
+| Hızlı Okuma | Şimşek Kelime, İkiz mi?, Kelime Yarışı (iki takım) |
+
 ## Matematik bölümü
 
 Üstteki **Matematik** sekmesinden açılır. 6 konuda 20 oyun var; sorular her turda yeniden üretilir ve turlar ilerledikçe sayılar büyür.
@@ -36,6 +49,7 @@
 | `veri.js` | Ses grupları, kelimeler, cümleler, etkinlik listesi, ses dosyaları |
 | `app.js` | Yönlendirme, ses çalma, ilerleme, ana ekran, Ses Yolu, oyun çerçevesi |
 | `oyunlar.js` | İlk altı oyun |
+| `turkce.js` | Türkçe bölümü: içerik listeleri ve oyunlar |
 | `mat.js` | Matematik bölümü: konular, soru üreticileri, ekranlar |
 | `oyunlar2.js` | Harf Avı, Balon Patlat, Hafıza Kartları, Eksik Hece, Hece Treni, Şimşek Okuma |
 

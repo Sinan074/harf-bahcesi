@@ -82,7 +82,7 @@ function coktan(alan, a, N, uret) {
         <p>${q.soru}</p>
       </div>
       ${q.gorsel ? `<div class="mat-gorsel">${q.gorsel}</div>` : ''}
-      <div class="secenekler">${ops.map(s => `<button class="kart harf${q.genis ? ' genis' : ''}" data-s="${esc(s)}">${q.etiket ? q.etiket(s) : esc(s)}</button>`).join('')}</div>`;
+      <div class="secenekler${q.boyut === 'uzun' ? ' dikey' : ''}">${ops.map(s => `<button class="kart harf${q.genis ? ' genis' : ''}${q.boyut ? ' ' + q.boyut : ''}" data-s="${esc(s)}">${q.etiket ? q.etiket(s) : esc(s)}</button>`).join('')}</div>`;
     if (q.oku) { const d = () => oku(q.oku); alan.querySelector('#dinle').onclick = d; setTimeout(d, 250); }
     let kilit = false;
     alan.querySelectorAll('.secenekler .kart').forEach(b => b.onclick = async () => {
@@ -141,7 +141,7 @@ function yaris(alan, a, uret) {
     </g>`;
   alan.innerHTML = `
     <div class="yaris">
-      <div class="yaris-soru"><p class="yaris-islem" id="ysoru">Hazır olunca başla.</p></div>
+      <div class="yaris-soru"><button class="dinle-btn buyuk" id="ydinle" hidden>${S.hoparlor}<span>Dinle</span></button><p class="yaris-islem" id="ysoru">Hazır olunca başla.</p></div>
       <svg class="halat-sahne" viewBox="0 0 800 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <rect x="0" y="150" width="800" height="20" fill="var(--zemin)"/>
         <line x1="400" y1="40" x2="400" y2="160" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 6" opacity=".5"/>
@@ -165,11 +165,13 @@ function yaris(alan, a, uret) {
     for (const t of ['mavi', 'kirmizi']) {
       const kutu = alan.querySelector(`#${t} .secenekler`);
       kutu.closest('.takim').classList.remove('bekle');
-      kutu.innerHTML = karistir(ops).map(x => `<button class="kart harf" data-s="${esc(x)}">${esc(x)}</button>`).join('');
+      kutu.innerHTML = karistir(ops).map(x => `<button class="kart harf${q.boyut ? ' ' + q.boyut : ''}" data-s="${esc(x)}">${esc(x)}</button>`).join('');
       kutu.querySelectorAll('.kart').forEach(k => k.onclick = () => cevap(t, k));
     }
+    alan.querySelector('#ydinle').hidden = !q.oku;
     if (q.oku) oku(q.oku);
   }
+  alan.querySelector('#ydinle').onclick = () => q && q.oku && oku(q.oku);
   async function cevap(t, k) {
     if (bitti || kilitli[t] || !q) return;
     if (k.dataset.s === String(q.dogru)) {
@@ -178,7 +180,7 @@ function yaris(alan, a, uret) {
       halat.style.transform = `translateX(${-konum * 45}px)`;
       if (Math.abs(konum) >= HEDEF) {
         bitti = true; await bekle(900);
-        return a.bitir({ yildiz: 3, baslik: `${konum > 0 ? 'Mavi' : 'Kırmızı'} takım kazandı!`, yazi: 'İki takım da çok iyi hesapladı.' });
+        return a.bitir({ yildiz: 3, baslik: `${konum > 0 ? 'Mavi' : 'Kırmızı'} takım kazandı!`, yazi: 'İki takım da çok iyi oynadı.' });
       }
       await bekle(900); yeni();
     } else {
@@ -303,71 +305,71 @@ const KONULAR = [
   ] },
 ];
 
-// ---------- Ekranlar ----------
-const anahtar = k => 'mat-' + k.id;
-const konuYildiz = k => k.oyunlar.reduce((t, o) => t + HB.yildiz(anahtar(k), o.id), 0);
-
-function matAna() {
-  sahne.className = 'ana';
-  sahne.innerHTML = `
-    <section class="karsilama">
-      <h1>Matematik</h1>
-      <p>Bir konu seç. Her konuda oyunlar ve iki takımlı yarışlar var.</p>
-    </section>
-    <section class="konu-grid">
-      ${KONULAR.map(k => `
-        <a class="konu-kart" href="#mat-${k.id}" style="--r:${k.renk}">
-          <span class="konu-simge">${esc(k.simge)}</span>
-          <span class="konu-yazi"><b>${esc(k.ad)}</b><small>${esc(k.acik)}</small></span>
-          <span class="konu-yildiz">${konuYildiz(k)}/${k.oyunlar.length * 3} ${S.yildiz}</span>
-        </a>`).join('')}
-    </section>`;
-}
-
-function matKonu(k) {
-  sahne.className = 'ses';
-  const siradaki = k.oyunlar.find(o => !HB.yildiz(anahtar(k), o.id));
-  sahne.innerHTML = `
-    <a class="geri-btn" href="#mat">${S.geri}<span>Konular</span></a>
-    <div class="ses-duzen">
-      <section class="buyuk-harf" style="--r:${k.renk}">
-        <div class="harf-blok konu-blok">${esc(k.simge)}</div>
-        <p class="ozet">${konuYildiz(k)} / ${k.oyunlar.length * 3} yıldız</p>
-      </section>
-      <section class="ses-yolu">
-        <h1>${esc(k.ad)}</h1>
-        <ol>
-          ${k.oyunlar.map((o, i) => { const y = HB.yildiz(anahtar(k), o.id); return `
-            <li><a class="yol-adim ${o === siradaki ? 'siradaki' : ''}" href="#mat-${k.id}-${o.id}" style="--r:${k.renk}">
-              <span class="no">${y ? S.tamam : i + 1}</span>
-              <span class="yazi"><b>${esc(o.ad)}</b><small>${esc(o.acik)}</small></span>
-              ${HB.yildizlar(y)}
-            </a></li>`; }).join('')}
-        </ol>
-      </section>
-    </div>`;
-}
-
-function matOyun(k, o) {
-  const s = k.oyunlar[k.oyunlar.indexOf(o) + 1];
-  HB.oyunCerceve({
-    ad: o.ad, renk: k.renk,
-    geri: [`#mat-${k.id}`, k.ad],
-    sonraki: s ? { href: `#mat-${k.id}-${s.id}`, ad: s.ad } : { href: `#mat-${k.id}`, ad: k.ad, son: true },
-    kaydet: n => HB.yildizKaydet(anahtar(k), o.id, n),
-    tekrar: () => matOyun(k, o),
-    calistir: o.calis,
+// ---------- Ekranlar (her bölüm için ortak) ----------
+// B: { on: 'mat', baslik, yazi, konular }
+function bolum(B) {
+  const anahtar = k => B.on + '-' + k.id;
+  const konuYildiz = k => k.oyunlar.reduce((t, o) => t + HB.yildiz(anahtar(k), o.id), 0);
+  function ana() {
+    sahne.className = 'ana';
+    sahne.innerHTML = `
+      <section class="karsilama"><h1>${esc(B.baslik)}</h1><p>${esc(B.yazi)}</p></section>
+      <section class="konu-grid">
+        ${B.konular.map(k => `
+          <a class="konu-kart" href="#${B.on}-${k.id}" style="--r:${k.renk}">
+            <span class="konu-simge">${esc(k.simge)}</span>
+            <span class="konu-yazi"><b>${esc(k.ad)}</b><small>${esc(k.acik)}</small></span>
+            <span class="konu-yildiz">${konuYildiz(k)}/${k.oyunlar.length * 3} ${S.yildiz}</span>
+          </a>`).join('')}
+      </section>`;
+  }
+  function konu(k) {
+    sahne.className = 'ses';
+    const siradaki = k.oyunlar.find(o => !HB.yildiz(anahtar(k), o.id));
+    sahne.innerHTML = `
+      <a class="geri-btn" href="#${B.on}">${S.geri}<span>Konular</span></a>
+      <div class="ses-duzen">
+        <section class="buyuk-harf" style="--r:${k.renk}">
+          <div class="harf-blok konu-blok">${esc(k.simge)}</div>
+          <p class="ozet">${konuYildiz(k)} / ${k.oyunlar.length * 3} yıldız</p>
+        </section>
+        <section class="ses-yolu">
+          <h1>${esc(k.ad)}</h1>
+          <ol>
+            ${k.oyunlar.map((o, i) => { const y = HB.yildiz(anahtar(k), o.id); return `
+              <li><a class="yol-adim ${o === siradaki ? 'siradaki' : ''}" href="#${B.on}-${k.id}-${o.id}" style="--r:${k.renk}">
+                <span class="no">${y ? S.tamam : i + 1}</span>
+                <span class="yazi"><b>${esc(o.ad)}</b><small>${esc(o.acik)}</small></span>
+                ${HB.yildizlar(y)}
+              </a></li>`; }).join('')}
+          </ol>
+        </section>
+      </div>`;
+  }
+  function oyun(k, o) {
+    const s = k.oyunlar[k.oyunlar.indexOf(o) + 1];
+    HB.oyunCerceve({
+      ad: o.ad, renk: k.renk,
+      geri: [`#${B.on}-${k.id}`, k.ad],
+      sonraki: s ? { href: `#${B.on}-${k.id}-${s.id}`, ad: s.ad } : { href: `#${B.on}-${k.id}`, ad: k.ad, son: true },
+      kaydet: n => HB.yildizKaydet(anahtar(k), o.id, n),
+      tekrar: () => oyun(k, o),
+      calistir: o.calis,
+    });
+  }
+  const yolRe = new RegExp('^#' + B.on + '(?:-([a-z]+)(?:-([a-zA-Z]+))?)?$');
+  HB.yollar.push({
+    eslesir: h => new RegExp('^#' + B.on + '(-|$)').test(h),
+    goster(h) {
+      const m = yolRe.exec(h) || [];
+      const k = B.konular.find(x => x.id === m[1]);
+      const o = k && k.oyunlar.find(x => x.id === m[2]);
+      if (o) oyun(k, o); else if (k) konu(k); else ana();
+    },
   });
 }
 
-HB.yollar.push({
-  eslesir: h => /^#mat(-|$)/.test(h),
-  goster(h) {
-    const m = /^#mat(?:-([a-z]+)(?:-([a-z]+))?)?$/.exec(h) || [];
-    const k = KONULAR.find(x => x.id === m[1]);
-    const o = k && k.oyunlar.find(x => x.id === m[2]);
-    if (o) matOyun(k, o); else if (k) matKonu(k); else matAna();
-  },
-});
+bolum({ on: 'mat', baslik: 'Matematik', yazi: 'Bir konu seç. Her konuda oyunlar ve iki takımlı yarışlar var.', konular: KONULAR });
 window.MAT = { KONULAR };
+window.MOTOR = { coktan, yaris, bolum, salla, bekle, rnd, NESNE };
 }

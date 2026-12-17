@@ -193,7 +193,7 @@ async function studyo(id) {
       <section class="studyo-yardim">
         <h2>Kayıtları herkesin duyması için</h2>
         <p>Kayıtlar yalnızca bu tarayıcıda saklanır. Öğrencilerin de duyması için <b>Kayıtları indir</b> düğmesiyle zip dosyasını alın, sonra zip'in içindeki <code>ses</code> klasörünü GitHub'daki repoya yükleyin (ya da dosyayı Claude'a gönderin). Başka bir bilgisayarda kayda devam etmek için aynı zip'i <b>Zip yükle</b> ile açabilirsiniz.</p>
-        <p class="lisans">“Sitede var” yazan sesler Piper ses motoru ve DFKI Türkçe ses modeliyle üretildi (CC BY-NC-SA 4.0, yalnızca ticari olmayan kullanım). Ünsüz harflerin tek başına sesleri yapay sesle doğru çıkmadığı için yok; onları sizin kaydetmeniz en iyisi. Sizin kaydınız her zaman yapay sesin önüne geçer.</p>
+        <p class="lisans">“Sitede var” yazan sesler Piper ses motoru ve DFKI Türkçe ses modeliyle üretildi (CC BY-NC-SA 4.0, yalnızca ticari olmayan kullanım). Harf sesleri, heceler ve iki harfli kelimeler yapay seste belirsiz çıktığı için yok; onları sizin kaydetmeniz gerekiyor. Sizin kaydınız her zaman yapay sesin önüne geçer.</p>
       </section>`;
     el.querySelectorAll('.kayit-satir').forEach(li => {
       const i = +li.dataset.i;

@@ -11,5 +11,5 @@ Bu nedenle bu ses dosyaları yalnızca **ticari olmayan** amaçla kullanılabili
 Site reklam, ücretli üyelik gibi ticari bir kullanıma geçerse bu dosyalar öğretmen kayıtlarıyla
 (Ses Stüdyosu) ya da ticari kullanıma izin veren bir sesle değiştirilmelidir.
 
-Ünsüz harflerin tek başına sesleri (n, t, l…) yapay sesle doğru üretilemediği için eklenmemiştir;
-bunlar Ses Stüdyosu'ndan öğretmen sesiyle kaydedilmelidir.
+Tek harf sesleri, heceler ve iki harfli kelimeler yapay seste belirsiz çıktığı için (örneğin “a” sesi “ı” gibi
+duyuluyordu) eklenmemiştir; bunlar Ses Stüdyosu'ndan öğretmen sesiyle kaydedilmelidir.

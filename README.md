@@ -38,7 +38,7 @@ Ana sayfanın altındaki **Ses Stüdyosu'nu aç** düğmesiyle ya da `#studyo` a
 
 Çalma sırası: tarayıcıdaki kayıt → `ses/liste.json` içindeki dosya → tarayıcının sesli okuması.
 
-`ses/` klasöründe Piper ses motoruyla üretilmiş 768 hazır ses var (heceler, kelimeler, cümleler, sesli harfler, sayılar, kitap sayfaları). Lisans: CC BY-NC-SA 4.0, ayrıntılar `ses/LISANS.md` içinde. Ünsüz harflerin tek başına sesleri öğretmen kaydı bekliyor.
+`ses/` klasöründe Piper ses motoruyla üretilmiş hazır sesler var: kelimeler (3 harf ve üstü), cümleler, sayılar ve kitap sayfaları. Lisans: CC BY-NC-SA 4.0, ayrıntılar `ses/LISANS.md` içinde. Tek harf sesleri, heceler ve iki harfli kelimeler yapay seste belirsiz çıktığı için (örneğin “a” sesi “ı” gibi duyuluyordu) eklenmedi; bunlar öğretmen kaydı bekliyor, o zamana kadar tarayıcının sesiyle okunur.
 
 ## Kitaplar
 

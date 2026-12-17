@@ -4,8 +4,8 @@
 
 ## Şu anki kapsam (deneme sürümü)
 
-- 1. grup sesler: A, N, E, T, İ, L (diğer gruplar "yakında" olarak kilitli)
-- Her ses için Ses Yolu ve 6 etkinlik:
+- 5 ses grubu, 29 ses
+- 29 sesin hepsi açık. Her ses için Ses Yolu ve 12 etkinlik (Harf Avı, Balon Patlat, Hafıza Kartları, Eksik Hece, Hece Treni ve Şimşek Okuma dahil). İlk altısı:
   1. Sesi Bul: dinle, doğru harfe dokun
   2. Harfi Yaz: defter çizgilerinde parmakla harfin üstünden geç
   3. Hece Birleştir: iki sesi birleştir, duyduğun heceyi seç
@@ -22,7 +22,8 @@
 | `stil.css` | Görünüm (açık ve koyu tema) |
 | `veri.js` | Ses grupları, kelimeler, cümleler, etkinlik listesi, ses dosyaları |
 | `app.js` | Yönlendirme, ses çalma, ilerleme, ana ekran, Ses Yolu, oyun çerçevesi |
-| `oyunlar.js` | Altı oyun |
+| `oyunlar.js` | İlk altı oyun |
+| `oyunlar2.js` | Harf Avı, Balon Patlat, Hafıza Kartları, Eksik Hece, Hece Treni, Şimşek Okuma |
 
 Yeni ses, kelime veya cümle eklemek için yalnızca `veri.js` düzenlenir. Kelimelerde heceler `-` ile ayrılır (`an-ne`).
 

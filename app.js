@@ -35,6 +35,8 @@ function havuzdan(yeni, hepsi, n) {
 function oyunAcikMi(h, o) {
   if (o.gerek === 'hece') return heceler(h).hepsi.length > 0;
   if (o.gerek === 'kelime') return kelimeler(h).hepsi.length > 0;
+  if (o.gerek === 'kelime3') return kelimeler(h).hepsi.length >= 3;
+  if (o.gerek === 'cokHece') return kelimeler(h).hepsi.some(k => k.includes('-'));
   return true;
 }
 
@@ -105,7 +107,7 @@ function anaEkran() {
   sahne.innerHTML = `
     <section class="karsilama">
       <h1>Hangi sesi çalışalım?</h1>
-      <p>Bir harfe dokun. 29 seste altışar etkinlik var.</p>
+      <p>Bir harfe dokun. Her seste 12'ye kadar etkinlik ve oyun var.</p>
     </section>
     <section class="gruplar">
       ${V.gruplar.map(g => `
@@ -145,7 +147,7 @@ function sesEkrani(h) {
               ${yildizlar(yildiz(h, o.id))}
             </a></li>`).join('')}
         </ol>
-        ${kapali.length ? `<p class="not">${kapali.map(o => o.ad).join(', ')}: ilk ünsüzle (N) açılır.</p>` : ''}
+        ${kapali.length ? `<p class="not">${kapali.map(o => o.ad).join(', ')}: sonraki seslerde açılır.</p>` : ''}
       </section>
     </div>`;
   document.getElementById('harfDinle').onclick = () => oku(h);

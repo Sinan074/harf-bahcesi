@@ -27,6 +27,14 @@
 | Okuduğunu Anlama | Kısa Hikâyeler, Doğru mu Yanlış mı? |
 | Hızlı Okuma | Şimşek Kelime, İkiz mi?, Kelime Yarışı (iki takım) |
 
+## Kitaplar
+
+Üstteki **Kitaplar** sekmesinden açılır. 8 resimli kitap var: Tavşan ile Kaplumbağa, Ağustos Böceği ile Karınca, Aslan ile Fare, Karga ile Tilki, Leylek ile Tilki, Çirkin Ördek Yavrusu (klasik masalların yeniden anlatımı) ve iki özgün hikâye (Minik Fare ve Ay, Arkadaş Arayan Tavşan).
+
+- Her kitap 6 sayfa; sayfa sesli okunur, kelimeye dokununca o kelime okunur, ok tuşlarıyla sayfa çevrilir.
+- Sonda 3 anlama sorusu ve yıldız var.
+- Metinler, sahneler ve karakter çizimleri `kitaplar.js` içinde; yeni kitap eklemek için `KITAPLAR` listesine bir öğe eklemek yeterli.
+
 ## Matematik bölümü
 
 Üstteki **Matematik** sekmesinden açılır. 6 konuda 20 oyun var; sorular her turda yeniden üretilir ve turlar ilerledikçe sayılar büyür.
@@ -49,6 +57,7 @@
 | `veri.js` | Ses grupları, kelimeler, cümleler, etkinlik listesi, ses dosyaları |
 | `app.js` | Yönlendirme, ses çalma, ilerleme, ana ekran, Ses Yolu, oyun çerçevesi |
 | `oyunlar.js` | İlk altı oyun |
+| `kitaplar.js` | Kitaplar: karakter ve sahne çizimleri, masal metinleri, okuyucu |
 | `turkce.js` | Türkçe bölümü: içerik listeleri ve oyunlar |
 | `mat.js` | Matematik bölümü: konular, soru üreticileri, ekranlar |
 | `oyunlar2.js` | Harf Avı, Balon Patlat, Hafıza Kartları, Eksik Hece, Hece Treni, Şimşek Okuma |

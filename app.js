@@ -223,7 +223,7 @@ function yonlendir() {
   try { speechSynthesis.cancel(); } catch (e) {}
   sahne.removeAttribute('style');
   const hash = decodeURIComponent(location.hash);
-  const bolum = (/^#(mat|tr)(-|$)/.exec(hash) || [])[1] || 'okuma';
+  const bolum = (/^#(mat|tr|kitap)(-|$)/.exec(hash) || [])[1] || 'okuma';
   document.querySelectorAll('#sekmeler a').forEach(a => a.classList.toggle('aktif', a.dataset.b === bolum));
   const yol = window.HB.yollar.find(y => y.eslesir(hash));
   const m = /^#ses-([a-zçğıöşü])(?:-([a-z]+))?$/.exec(hash);

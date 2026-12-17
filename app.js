@@ -44,10 +44,12 @@ function oyunAcikMi(h, o) {
 let sesler = [];
 const sesleriYukle = () => { try { sesler = speechSynthesis.getVoices(); } catch (e) {} };
 if ('speechSynthesis' in window) { sesleriYukle(); speechSynthesis.onvoiceschanged = sesleriYukle; }
+let calan = null;
 function oku(metin, hiz) {
   const temiz = String(metin).replace(/-/g, '');
-  const dosya = V.sesDosyalari[temiz.toLocaleLowerCase('tr-TR')];
-  if (dosya) { new Audio(dosya).play().catch(() => tts(temiz, hiz)); return; }
+  const url = window.SES_BUL && window.SES_BUL(temiz);
+  try { if (calan) calan.pause(); speechSynthesis.cancel(); } catch (e) {}
+  if (url) { calan = new Audio(url); calan.play().catch(() => tts(temiz, hiz)); return; }
   tts(temiz, hiz);
 }
 function tts(metin, hiz = 0.8) {
@@ -120,6 +122,10 @@ function anaEkran() {
                    <small>${harfYildiz(h)}/${harfMaks(h)} ${S.yildiz}</small></a>`).join('')}
           </div>
         </div>`).join('')}
+    </section>
+    <section class="studyo-giris">
+      <p><b>Öğretmenler için Ses Stüdyosu:</b> harf, hece ve kelimeleri kendi sesinizle kaydedin; uygulama tarayıcının sesi yerine sizin sesinizi çalar.</p>
+      <a class="btn" href="#studyo">Ses Stüdyosu'nu aç</a>
     </section>`;
 }
 
@@ -218,6 +224,7 @@ window.HB = { oyunCerceve, ortak, yildiz, yildizKaydet, yildizlar, sahne, yollar
 
 // ---------- Yönlendirme ----------
 function yonlendir() {
+  if (window.HB.ayril) { try { window.HB.ayril(); } catch (e) {} window.HB.ayril = null; }
   if (typeof aktifTemizle === 'function') { try { aktifTemizle(); } catch (e) {} }
   aktifTemizle = null;
   try { speechSynthesis.cancel(); } catch (e) {}

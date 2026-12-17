@@ -305,3 +305,40 @@ a.harf-kart:hover{transform:translateY(-3px)}
 #sekmeler a{white-space:nowrap;flex:none}
 @media(max-width:560px){#sekmeler{gap:2px;padding:4px}#sekmeler a{padding:6px 8px;font-size:14px}}
 @media(max-width:460px){#tamEkran{display:none}}
+
+/* ---------- Ses Stüdyosu ---------- */
+.studyo-giris{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;padding:16px 20px;border-radius:22px;background:var(--kart);box-shadow:var(--golge)}
+.studyo-giris p{margin:0;flex:1;min-width:220px;color:var(--ink2)}
+.studyo-giris b{color:var(--ink)}
+.studyo-bar{display:grid;gap:12px;position:sticky;top:0;z-index:2;background:var(--bg);padding-block:8px}
+.cipler{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.cip{flex:none;display:grid;justify-items:center;min-width:54px;padding:6px 8px;border-radius:14px;background:var(--kart);box-shadow:var(--golge)}
+.cip b{font:700 20px/1.1 Andika,sans-serif}.cip small{font-size:13px;color:var(--ink2)}
+.cip.tam{background:light-dark(#d5f5ec,#174a40)}
+.cip.secili{outline:4px solid var(--mor);outline-offset:1px}
+.studyo-islem{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.studyo-islem .btn{min-height:46px;font-size:17px;padding:8px 18px}
+.studyo-not{color:var(--ink2);font-size:15px}
+.studyo-baslik{margin-top:14px}
+.studyo-baslik h2{font-size:26px}
+.studyo-baslik p{margin:6px 0 0;color:var(--ink2);font-size:15px}
+kbd{font:700 13px/1 system-ui,sans-serif;padding:3px 6px;border-radius:6px;background:var(--kart);border:1px solid var(--cizgi);margin:0 2px}
+.kayit-liste{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.kayit-satir{display:grid;grid-template-columns:96px minmax(0,1fr) auto 48px 48px 48px;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:var(--kart);border:3px solid transparent;cursor:pointer}
+.kayit-satir.secili{border-color:var(--mor)}
+.kayit-satir.kayitta{border-color:var(--mercan);animation:nabiz 1s infinite}
+@keyframes nabiz{50%{background:light-dark(#ffe4e4,#4a2030)}}
+.kayit-satir .tur{font-size:13px;font-weight:700;color:var(--ink2)}
+.kayit-satir .k-metin{display:grid}
+.kayit-satir .k-metin b{font:700 26px/1.2 Andika,sans-serif}
+.kayit-satir .k-metin small{font-size:13px;color:var(--ink2)}
+.kayit-satir .durum{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.durum.kayit{background:light-dark(#d5f5ec,#174a40);color:light-dark(#0b6e5f,#9ff0dc)}
+.durum.site{background:light-dark(#dbe8ff,#1c3266);color:light-dark(#1d4ed8,#bcd2ff)}
+.durum.yok{background:var(--soluk);color:var(--ink2)}
+.kayit-satir .ikon-btn{box-shadow:none;background:var(--bg2)}
+.kayit-satir .kaydet{color:var(--mercan)}
+.kayit-satir .ikon-btn:disabled{opacity:.3}
+.studyo-yardim{margin-top:22px;padding:18px 20px;border-radius:22px;background:var(--bg2)}
+.studyo-yardim h2{font-size:22px;margin-bottom:6px}.studyo-yardim p{margin:0}
+@media(max-width:640px){.kayit-satir{grid-template-columns:minmax(0,1fr) 44px 44px 44px;row-gap:2px}.kayit-satir .tur{grid-column:1/-1}.kayit-satir .durum{grid-column:1/-1;justify-self:start;order:9}}

@@ -27,6 +27,17 @@
 | Okuduğunu Anlama | Kısa Hikâyeler, Doğru mu Yanlış mı? |
 | Hızlı Okuma | Şimşek Kelime, İkiz mi?, Kelime Yarışı (iki takım) |
 
+## Ses Stüdyosu (gerçek ses kayıtları)
+
+Ana sayfanın altındaki **Ses Stüdyosu'nu aç** düğmesiyle ya da `#studyo` adresiyle açılır.
+
+1. Bir ses seçin (A, N, E… ya da 0–20 sayılar). Harf sesi, heceler, kelimeler ve cümleler listelenir.
+2. Kırmızı düğmeyle ya da <kbd>Boşluk</kbd> tuşuyla kaydedin; kayıt bitince otomatik sıradakine geçer.
+3. Kayıtlar önce yalnızca o tarayıcıda saklanır ve uygulama hemen bu kayıtları çalar.
+4. **Kayıtları indir** ile zip alın. Zip içindeki `ses` klasörünü repoya yükleyince (`ses/liste.json` ve ses dosyaları) kayıtlar sitedeki herkese çalınır.
+
+Çalma sırası: tarayıcıdaki kayıt → `ses/liste.json` içindeki dosya → tarayıcının sesli okuması.
+
 ## Kitaplar
 
 Üstteki **Kitaplar** sekmesinden açılır. 8 resimli kitap var: Tavşan ile Kaplumbağa, Ağustos Böceği ile Karınca, Aslan ile Fare, Karga ile Tilki, Leylek ile Tilki, Çirkin Ördek Yavrusu (klasik masalların yeniden anlatımı) ve iki özgün hikâye (Minik Fare ve Ay, Arkadaş Arayan Tavşan).
@@ -57,6 +68,7 @@
 | `veri.js` | Ses grupları, kelimeler, cümleler, etkinlik listesi, ses dosyaları |
 | `app.js` | Yönlendirme, ses çalma, ilerleme, ana ekran, Ses Yolu, oyun çerçevesi |
 | `oyunlar.js` | İlk altı oyun |
+| `ses.js` | Ses Stüdyosu: mikrofonla kayıt, kayıtları çalma, zip indirme/yükleme |
 | `kitaplar.js` | Kitaplar: karakter ve sahne çizimleri, masal metinleri, okuyucu |
 | `turkce.js` | Türkçe bölümü: içerik listeleri ve oyunlar |
 | `mat.js` | Matematik bölümü: konular, soru üreticileri, ekranlar |

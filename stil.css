@@ -342,3 +342,4 @@ kbd{font:700 13px/1 system-ui,sans-serif;padding:3px 6px;border-radius:6px;backg
 .studyo-yardim{margin-top:22px;padding:18px 20px;border-radius:22px;background:var(--bg2)}
 .studyo-yardim h2{font-size:22px;margin-bottom:6px}.studyo-yardim p{margin:0}
 @media(max-width:640px){.kayit-satir{grid-template-columns:minmax(0,1fr) 44px 44px 44px;row-gap:2px}.kayit-satir .tur{grid-column:1/-1}.kayit-satir .durum{grid-column:1/-1;justify-self:start;order:9}}
+.studyo-yardim .lisans{margin-top:10px;font-size:14px;color:var(--ink2)}

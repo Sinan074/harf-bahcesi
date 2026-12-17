@@ -38,6 +38,8 @@ Ana sayfanın altındaki **Ses Stüdyosu'nu aç** düğmesiyle ya da `#studyo` a
 
 Çalma sırası: tarayıcıdaki kayıt → `ses/liste.json` içindeki dosya → tarayıcının sesli okuması.
 
+`ses/` klasöründe Piper ses motoruyla üretilmiş 768 hazır ses var (heceler, kelimeler, cümleler, sesli harfler, sayılar, kitap sayfaları). Lisans: CC BY-NC-SA 4.0, ayrıntılar `ses/LISANS.md` içinde. Ünsüz harflerin tek başına sesleri öğretmen kaydı bekliyor.
+
 ## Kitaplar
 
 Üstteki **Kitaplar** sekmesinden açılır. 8 resimli kitap var: Tavşan ile Kaplumbağa, Ağustos Böceği ile Karınca, Aslan ile Fare, Karga ile Tilki, Leylek ile Tilki, Çirkin Ördek Yavrusu (klasik masalların yeniden anlatımı) ve iki özgün hikâye (Minik Fare ve Ay, Arkadaş Arayan Tavşan).
